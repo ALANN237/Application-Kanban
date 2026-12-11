@@ -1,0 +1,25 @@
+{
+  "name": "application-kanban",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Application Kanban collaborative - MVP",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @kanban/api\" \"npm run dev -w @kanban/web\"",
+    "build": "npm run build -w @kanban/api && npm run build -w @kanban/web",
+    "test": "npm run test -w @kanban/api && npm run test -w @kanban/web",
+    "typecheck": "npm run typecheck -w @kanban/api && npm run typecheck -w @kanban/web",
+    "db:generate": "npm run db:generate -w @kanban/api",
+    "db:push": "npm run db:push -w @kanban/api",
+    "db:seed": "npm run db:seed -w @kanban/api",
+    "db:studio": "npm run db:studio -w @kanban/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
